@@ -38,8 +38,8 @@
 | 批次 | 发布日期 | 条数 | 我做好 | 你定时 |
 |---|---|---|---|---|
 | 5 | 12/1–12/7 | 7 | ✅ 11/29（batch5/、BATCH5.md） | 11/30 |
-| 6 | 12/8–12/14 | 7 | 12/6 | 12/6–12/7 |
-| 7 | 12/15–12/26 | 12 | 12/13 | 12/13–12/17（TikTok 的出行周几条 12/16–12/17 定） |
+| 6 | 12/8–12/14 | 7 | ✅ 12/1（batch6/、BATCH6.md） | 12/6–12/7 |
+| 7 | 12/15–12/26 | 12 | ✅ 12/3（batch7/、BATCH7.md） | 12/13–12/17（TikTok 的出行周几条 12/16–12/17 定） |
 | 8 | 12/27–12/31 | 5 | 12/17 | 出发前定 YouTube / IG / X；TikTok 12/27 回来定 |
 
 数据检查：每周日看一次（YouTube / TikTok 播放、App Store Connect 曝光 / 浏览 / 下载、评分数）。12/27 回来后看一次出行周的数据。
@@ -55,22 +55,22 @@
 | 12/5 周六 | 宫乐图 · 一张脸 4 个角色 | which seat would you take |
 | 12/6 周日 | 明孝宗后半身像 · 明孝宗 | I was the emperor, part 3 |
 | 12/7 周一 | 雪夜访普图 · 宋太祖 | my boss showed up at my house at night in the snow（真实典故） |
-| 12/8 周二 | 调琴啜茗图 · 调琴仕女 | |
-| 12/9 周三 | 韩熙载夜宴图 · 白衣侍女 | |
-| 12/10 周四 | 捣练图 · 熨绢仕女 | ironing, 8th century |
-| 12/11 周五 | 三位明代皇后合集（旧图重剪） | married into the Ming, all 3 |
-| 12/12 周六 | 弘历雪景行乐图 · 侍立后妃 | holiday family photo |
-| 12/13 周日 | 钟馗像 · 钟馗 | finals week（钟馗传说中是科举落第的书生） |
-| 12/14 周一 | 冬日婴戏图 · 姐姐 | |
+| 12/8 周二 | 韩熙载夜宴图 · 白衣侍女 | plus-one at a party in 975 |
+| 12/9 周三 | 调琴啜茗图 · 托盘侍女 | in charge of the tea |
+| 12/10 周四 | 戏婴图 · 中上仕女 | babysitting, Tang edition |
+| 12/11 周五 | 三位明代皇后合集（旧图重剪） | married into the Ming, 3 times |
+| 12/12 周六 | 弘历雪景行乐图 · 侍立后妃 | holiday family photo, 1738 |
+| 12/13 周日 | 钟馗像 · 钟馗 | finals week |
+| 12/14 周一 | 韩熙载夜宴图 · 蓝衣少女 | Monday, standing behind the boss |
 | 12/15 周二 | 四朝代合集（旧图重剪） | Tang to Qing in one selfie |
 | 12/16 周三 | 宫乐图 · 琵琶仕女 | |
-| 12/17 周四 | 雪夜访普图 · 赵普 | |
-| 12/18 周五 | 待定（挥扇仕女图脸太小，不用） | |
+| 12/17 周四 | 弘历雪景行乐图 · 执戟皇子（赵普脸太小，已换） | holding a halberd for the family photo |
+| 12/18 周五 | 韩熙载夜宴图 · 乐伎 | Friday night gig in 975 |
 | 12/19 周六 | 15 幅画快剪 | Product Hunt 上线日：I made an app that puts you in 15 paintings |
 | 12/20 周日 ✈ | 弘历雪景行乐图 · 招手皇子 | |
 | 12/21 周一 ✈ 冬至 | 冬日婴戏图 · 弟弟 | longest night of the year |
-| 12/22 周二 ✈ | 调琴啜茗图 · 托盘侍女 | tea break |
-| 12/23 周三 ✈ | 虢国夫人游春图 · 虢国夫人（脸够大才用） | holiday travel, Tang edition |
+| 12/22 周二 ✈ | 弘历雪景行乐图 · 侧首后妃 | late to the family photo |
+| 12/23 周三 ✈ | 骷髅幻戏图 · 哺乳妇人（虢国夫人脸太小，已换） | holiday travel, Song dynasty edition |
 | 12/24 周四 ✈ 平安夜 | 韩熙载夜宴图 · 宾客 | Christmas Eve dinner, 10th century |
 | 12/25 周五 ✈ 圣诞 | 弘历雪景行乐图 · 捧果皇子 | Christmas morning, Qing edition |
 | 12/26 周六 ✈ | 骷髅幻戏图 · 提线骷髅 | me on December 26 |
