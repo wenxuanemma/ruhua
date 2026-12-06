@@ -71,7 +71,7 @@
 | 12/21 周一 ✈ 冬至 | 冬日婴戏图 · 弟弟 | longest night of the year |
 | 12/22 周二 ✈ | 弘历雪景行乐图 · 侧首后妃 | late to the family photo |
 | 12/23 周三 ✈ | 骷髅幻戏图 · 哺乳妇人（虢国夫人脸太小，已换） | holiday travel, Song dynasty edition |
-| 12/24 周四 ✈ 平安夜 | 韩熙载夜宴图 · 宾客 | Christmas Eve dinner, 10th century |
+| 12/24 周四 ✈ 平安夜 | 明太祖后半身像 · 明太祖（12/6 从韩熙载宾客换掉：暗色男性场景最差） | hosting Christmas Eve, Ming dynasty edition |
 | 12/25 周五 ✈ 圣诞 | 弘历雪景行乐图 · 捧果皇子 | Christmas morning, Qing edition |
 | 12/26 周六 ✈ | 骷髅幻戏图 · 提线骷髅 | me on December 26 |
 | 12/27 周日 | 我的 2026（旧图合集） | my year in paintings |
