@@ -194,3 +194,48 @@
     font-size: 25px;
   }
 }
+
+.paintingList {
+  padding-left: 20px;
+}
+
+.paintingList li {
+  margin-bottom: 4px;
+}
+
+/* Dark mode: ink-dark paper, same vermilion accents. */
+@media (prefers-color-scheme: dark) {
+  .page {
+    background: #17110b;
+    color: #eadfcb;
+  }
+  .brand,
+  .header h1 {
+    color: #f3e9d6 !important;
+  }
+  .nav a, .content a {
+    color: #e0766a;
+  }
+  .alt, .small, .card p {
+    color: #b3a288;
+  }
+  .facts, .facts dt, .figure figcaption, .footer {
+    color: #9c8b72;
+  }
+  .content h2, .footer, .figure img, .card img {
+    border-color: #3a2e20;
+  }
+  .cta {
+    background: #231a11;
+  }
+  .button {
+    background: #eadfcb;
+    color: #17110b !important;
+  }
+  .card h2 {
+    color: #e0766a;
+  }
+  .footer a {
+    color: #c9b89c;
+  }
+}
