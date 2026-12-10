@@ -1844,6 +1844,27 @@ export default function RuHua() {
     return balance;
   };
 
+  // Re-read the balance when the app comes back to the foreground. Credits
+  // can change while RuHua is in the background — e.g. an App Store offer
+  // code redeemed in the App Store app — and without this the new balance
+  // only showed after a full relaunch. The second read covers the SDK
+  // picking up the new transaction a moment after the app resumes.
+  useEffect(() => {
+    if (!purchasesReady) return;
+    let timer;
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      refreshCredits();
+      clearTimeout(timer);
+      timer = setTimeout(refreshCredits, 4000);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      clearTimeout(timer);
+    };
+  }, [purchasesReady]);
+
   useEffect(() => {
     (async () => {
       const ok = await configurePurchases();
