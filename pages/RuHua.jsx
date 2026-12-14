@@ -3,7 +3,7 @@ import { useGenerate, loadLastSelfie } from '../hooks/useGenerate';
 import { FACE_REGIONS } from '../lib/faceRegions';
 import { checkSelfieFace } from '../lib/detectFaceClient';
 import PaywallModal from '../components/PaywallModal';
-import { configurePurchases, getCreditsBalance, getCreditProducts, getAppUserID, invalidateCreditsCache, grantFreeCredits } from '../lib/purchases';
+import { configurePurchases, getCreditsBalance, getCreditProducts, getAppUserID, invalidateCreditsCache, grantFreeCredits, onCustomerInfoUpdate } from '../lib/purchases';
 import { hasClaimedFreeCredits, markFreeCreditsClaimed, resetFreeCreditsFlag, getLastKnownAppUserID, setLastKnownAppUserID } from '../lib/deviceStorage';
 import { PAINTINGS, CATEGORIES, featuredPaintings } from '../lib/paintings';
 import { recordSuccessAndMaybePromptReview } from '../lib/reviewPrompt';
@@ -1847,21 +1847,46 @@ export default function RuHua() {
   // Re-read the balance when the app comes back to the foreground. Credits
   // can change while RuHua is in the background — e.g. an App Store offer
   // code redeemed in the App Store app — and without this the new balance
-  // only showed after a full relaunch. The second read covers the SDK
-  // picking up the new transaction a moment after the app resumes.
+  // only showed after a full relaunch.
+  // Three triggers, since visibilitychange alone (v1, PR #16) wasn't enough
+  // on device: Capacitor's native 'resume' event, the web visibilitychange
+  // as a fallback, and RevenueCat's customer-info listener, which fires
+  // when the SDK actually syncs the new transaction (which can land a few
+  // seconds after resume). On resume we also re-read a few times while the
+  // backend catches up.
   useEffect(() => {
     if (!purchasesReady) return;
-    let timer;
-    const onVisible = () => {
-      if (document.visibilityState !== 'visible') return;
+    let timers = [];
+    let cancelled = false;
+    const cleanups = [];
+    const refreshSoon = () => {
+      timers.forEach(clearTimeout);
       refreshCredits();
-      clearTimeout(timer);
-      timer = setTimeout(refreshCredits, 4000);
+      timers = [3000, 8000, 15000].map((ms) => setTimeout(refreshCredits, ms));
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refreshSoon();
     };
     document.addEventListener('visibilitychange', onVisible);
+    cleanups.push(() => document.removeEventListener('visibilitychange', onVisible));
+    (async () => {
+      try {
+        const { Capacitor } = await import('@capacitor/core');
+        if (Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('App')) {
+          const { App } = await import('@capacitor/app');
+          const handle = await App.addListener('resume', refreshSoon);
+          if (cancelled) handle.remove(); else cleanups.push(() => handle.remove());
+        }
+      } catch (e) {
+        console.warn('[purchases] resume listener failed:', e);
+      }
+      const remove = await onCustomerInfoUpdate(() => refreshCredits());
+      if (cancelled) remove(); else cleanups.push(remove);
+    })();
     return () => {
-      document.removeEventListener('visibilitychange', onVisible);
-      clearTimeout(timer);
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      cleanups.forEach((fn) => fn());
     };
   }, [purchasesReady]);
 
