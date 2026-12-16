@@ -143,6 +143,16 @@
   color: #6b5a44;
 }
 
+.phBadge {
+  margin-top: 16px;
+}
+
+.phBadge img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
 .grid {
   list-style: none;
   padding: 0;
