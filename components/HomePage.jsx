@@ -78,6 +78,17 @@ export default function HomePage({ paintings }) {
           </p>
           <p><a className={s.button} href={APP_STORE_URL}>Download RuHua on the App Store</a></p>
           <p className={s.small}>Free to download · 3 free portraits, no account · iPhone and iPad</p>
+          <p className={s.phBadge}>
+            <a href="https://www.producthunt.com/products/ruhua?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-ruhua" target="_blank" rel="noopener noreferrer">
+              {/* External SVG from Product Hunt; plain img so it shows the live vote count. */}
+              <img
+                alt="RuHua · 入画 - Put your selfie inside a classical Chinese painting | Product Hunt"
+                width="250"
+                height="54"
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1340734&theme=light"
+              />
+            </a>
+          </p>
         </div>
 
         <figure className={s.figure}>
