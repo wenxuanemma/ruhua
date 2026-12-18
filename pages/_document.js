@@ -18,6 +18,8 @@ export default function Document({ __NEXT_DATA__ }) {
             inside the iOS app's own WebView. */}
         <meta name="apple-itunes-app" content="app-id=6788152543" />
         <meta name="google-site-verification" content="2Cf7GYcKx9vqraaAnRVBjYV-FJtNETyTnNhjs1aj82s" />
+        {/* Pinterest website claim for the RuHua business account */}
+        <meta name="p:domain_verify" content="fdc4b7fd4ab0d0aa59f34503312d718f" />
         {/* The homepage (/) is also the iOS app's start page. Inside the app
             (Capacitor's native bridge is injected at document start), or with
             ?app in the URL, mark <html> before first paint so the server-
