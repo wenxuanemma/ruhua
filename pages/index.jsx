@@ -16,7 +16,7 @@ const RuHua = dynamic(() => import('./RuHua'), { ssr: false });
 //   and the effect below swaps it for the app. Adding ?app to the URL opens the
 //   app in a browser too, for testing.
 const TITLE = 'RuHua: Chinese Painting Selfie – Put Your Face in Ancient Chinese Art (iPhone, iPad)';
-const DESCRIPTION = 'RuHua turns a selfie into a gongbi portrait inside classical Chinese paintings: 15 paintings, 55 characters, Tang to Qing. Hanfu avatar, free on iPhone and iPad.';
+const DESCRIPTION = 'RuHua turns a selfie into a gongbi portrait inside classical Chinese paintings: 17 paintings, 64 characters, Tang to Qing. Hanfu avatar, free on iPhone and iPad.';
 
 export function getStaticProps() {
   return {
