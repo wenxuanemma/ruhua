@@ -526,6 +526,13 @@ export default async function handler(req, res) {
         const kA = Math.max(0.5, Math.min(1.15, psA / fsA)) * (1 - 0.6 * fade);
         const kB = Math.max(0.5, Math.min(1.15, psB / fsB)) * (1 - 0.6 * fade);
         const bright = (region.brightness ?? 1.0);
+        // region.featureL / region.lipA (default 1 = off): on flat, chalk-white
+        // painted faces kL/kA hit their floors and wash out brows, eyes and lips
+        // along with the skin. These multiply the contrast of clearly darker
+        // (brows, eyes) and clearly redder (lips) pixels only; skin is untouched.
+        // region.lipDark (Lab L units, default 0) also darkens the lips.
+        const featL = region.featureL ?? 1, lipA = region.lipA ?? 1, lipDark = region.lipDark ?? 0;
+        const ramp = (v, lo, hi) => { const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo))); return t * t * (3 - 2 * t); };
         const out = Buffer.alloc(finf.width * finf.height * 3);
         for (let p = 0; p < fLabAll.length; p++) {
           const [L, A, B] = fLabAll[p];
@@ -535,9 +542,11 @@ export default async function handler(req, res) {
           // pushed into blue/green, but the face must be able to match a cool
           // painted skin. (An extra min(B,0) floor used to pin all warm skin
           // at b>=0, so cool paintings could never be matched.)
+          const red = ramp(A - fA, 6, 16);
+          const fl = 1 + (featL - 1) * Math.max(ramp(fL - L, 12, 32), red * 0.8);
           const rgb = labToRgb(
-            Math.max(0, Math.min(100, (pL + (L - fL) * kL) * bright)),
-            Math.max(Math.min(-1, pA - 4), pA + (A - fA) * kA),
+            Math.max(0, Math.min(100, (pL + (L - fL) * kL * fl - lipDark * red) * bright)),
+            Math.max(Math.min(-1, pA - 4), pA + (A - fA) * kA * (1 + (lipA - 1) * red)),
             Math.max(Math.min(-1, pB - 4), pB + (B - fB) * kB));
           out[p * 3] = rgb[0]; out[p * 3 + 1] = rgb[1]; out[p * 3 + 2] = rgb[2];
         }
