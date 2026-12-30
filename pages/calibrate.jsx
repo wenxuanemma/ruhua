@@ -110,6 +110,21 @@ const PAINTINGS = [
       {id:'zhaopu', name:'赵普'},
       {id:'wife', name:'赵普之妻'},
     ]},
+  { id:'hongli_suichao', title:'岁朝行乐图', directImageUrl:'/paintings/hongli_suichao.jpg',
+    figures:[
+      {id:'qianlong', name:'岁朝乾隆'},
+      {id:'fan', name:'执扇宫女'},
+      {id:'prince', name:'扶肩皇子'},
+      {id:'boy', name:'持戟皇子'},
+      {id:'tray', name:'捧盘侍者'},
+    ]},
+  { id:'hongli_baozhu', title:'庭前爆竹', directImageUrl:'/paintings/hongli_baozhu.jpg',
+    figures:[
+      {id:'firecracker', name:'点爆竹皇子'},
+      {id:'pink', name:'扬臂皇子'},
+      {id:'green', name:'抱柴皇子'},
+      {id:'peach', name:'捧桃皇子'},
+    ]},
 ];
 // Figure colors so each role is visually distinct
 const FIG_COLORS = ['#e24b4a','#c9a84c','#4ab4e2','#4ae27a','#e24ab4','#b44ae2'];

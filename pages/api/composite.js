@@ -1226,6 +1226,22 @@ export default async function handler(req, res) {
       }
     }
 
+    // Optional: things painted in front of the face (region.inFront = list of
+    // polygons, [x,y] as fractions of the painting) go back on top, so the box
+    // can fit the whole head instead of stopping short of them -- e.g. the red
+    // halberd pole crossing the fan lady's cheek in 岁朝行乐图.
+    for (const poly of region.inFront || []) {
+      const xs = poly.map(p => p[0] * PW), ys = poly.map(p => p[1] * PH);
+      const x0 = Math.max(0, Math.floor(Math.min(...xs)) - 3), y0 = Math.max(0, Math.floor(Math.min(...ys)) - 3);
+      const fw = Math.min(PW, Math.ceil(Math.max(...xs)) + 3) - x0, fh = Math.min(PH, Math.ceil(Math.max(...ys)) + 3) - y0;
+      const pts = poly.map((_, i) => `${(xs[i] - x0).toFixed(2)},${(ys[i] - y0).toFixed(2)}`).join(' ');
+      const alpha = await sharp(Buffer.from(`<svg width="${fw}" height="${fh}"><polygon points="${pts}" fill="#fff"/></svg>`))
+        .ensureAlpha().extractChannel(3).blur(0.6).raw().toBuffer();
+      const front = await sharp(paintingBuf).extract({ left: x0, top: y0, width: fw, height: fh })
+        .joinChannel(alpha, { raw: { width: fw, height: fh, channels: 1 } }).png().toBuffer();
+      layers.push({ input: front, left: x0, top: y0, blend: 'over' });
+    }
+
     const compositedFull = await sharp(paintingBuf)
       .composite(layers)
       .png().toBuffer();
